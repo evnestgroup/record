@@ -9,47 +9,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--surface:#0F1A14;--raised:#172620;--line:#2A3B32;--ink:#EEF3EE;--muted:#9DB0A5;--moss:#3FA36F;--canopy:#1B4D36;--yolk:#F2B544;--on-yolk:#13201A;--shell:#E9E1CF;--edge:#4ADE80;--loss:#F87171;
+:root{--surface:#06120F;--raised:#0C201B;--line:#1E4A38;--ink:#EEF3EE;--muted:#9DB0A5;--moss:#3FA36F;--canopy:#0F4A33;--yolk:#FFB62E;--on-yolk:#13201A;--shell:#E9E1CF;--edge:#39FF88;--loss:#FF5860;--gold:linear-gradient(180deg,#FFE278,#FFA028);
 --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
 html{background:var(--surface)}
-body{margin:0;background:var(--surface);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(900px 460px at 50% -140px,rgba(57,255,136,.16),transparent 70%),radial-gradient(620px 320px at 100% 0,rgba(255,160,40,.09),transparent 70%) no-repeat,var(--surface);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--moss)}a:hover{color:var(--edge)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
 .brand{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .brand svg{width:36px;height:36px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--yolk);color:var(--on-yolk);font:600 16px/1 var(--display);text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--gold);box-shadow:0 6px 22px rgba(255,160,40,.28);color:var(--on-yolk);font:600 16px/1 var(--display);text-decoration:none}
 .btn:hover{color:var(--on-yolk);filter:brightness(1.06)}
 h1{font:600 clamp(40px,7vw,72px)/1 var(--display);letter-spacing:-.03em;margin:40px 0 16px}
-h1 span{color:var(--yolk)}
+h1 span{background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--yolk)}
 h2{font:600 26px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 16px}
 .lede{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 32px}
-.verify{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--canopy);color:var(--shell);border-radius:12px;padding:14px 18px;font-size:15px;margin-bottom:24px}
+.verify{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#0F4A33,#0B2A20);border:1px solid #1E6848;color:var(--shell);border-radius:12px;padding:14px 18px;font-size:15px;margin-bottom:24px}
 .verify b{font-family:var(--display);font-weight:600;font-size:17px}
 .verify.bad{background:#4a1d1d}
 .verify code{font-family:var(--mono);font-size:13px;opacity:.85;word-break:break-all}
 .stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.stat{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat{background:linear-gradient(180deg,#0F2B24,var(--raised));border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .stat .k{font-size:13px;color:var(--muted)}
 .stat .v{font:500 28px/1.2 var(--mono);margin-top:6px}
 .stat .n{font-size:12px;color:var(--muted);margin-top:4px}
 .sub{font-size:14px;color:var(--muted);margin:0 0 40px}
 .pos{color:var(--edge)}.neg{color:var(--loss)}
+.stat .v.pos{text-shadow:0 0 18px rgba(57,255,136,.35)}
 section{margin:0 0 48px}
-.panel{background:var(--raised);border:1px solid var(--line);border-radius:20px;padding:24px}
-#curve svg{display:block;width:100%;height:220px}
+.panel{background:linear-gradient(180deg,#0E2721,var(--raised));border:1px solid var(--line);border-radius:20px;padding:24px}
+#curve svg{display:block;max-width:100%;height:auto}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .acct .name{font:600 20px/1.2 var(--display)}
 .acct .bal{font:500 34px/1.2 var(--mono);margin:8px 0 4px}
 .acct .meta{font-size:14px;color:var(--muted)}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .filters button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--canopy);color:var(--shell);border-color:var(--canopy)}
+.filters button[aria-pressed="true"]{background:linear-gradient(180deg,#2BE07F,#14A862);color:#04130C;border-color:transparent}
 .pick{border-top:1px solid var(--line)}
 .pick summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 120px 72px 80px 96px 80px;gap:12px;align-items:center;padding:14px 4px}
 .pick summary::-webkit-details-marker{display:none}
-.pick summary:hover{background:#13221b}
+.pick summary:hover{background:#0E2A22}
 .num{font:500 14px var(--mono);color:var(--muted)}
 .bet{font-weight:600}.game{font-size:13px;color:var(--muted)}
 .mono{font-family:var(--mono);font-weight:500;font-size:14px}
@@ -177,20 +178,54 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     return {ok: true, checked, head: prev};
   }
 
-  function curve(points) {
-    const el = $("curve");
-    if (points.length < 2) { el.innerHTML = '<p class="sub" style="margin:0">The chart appears after a few graded picks.</p>'; return; }
-    const W = 1000, H = 220, P = 12;
+  let curvePts = [];
+  function curve(points) { curvePts = points; drawCurve(); }
+  window.addEventListener("resize", () => { clearTimeout(window._curveT); window._curveT = setTimeout(drawCurve, 120); });
+  function drawCurve() {
+    const el = $("curve"), n = curvePts.length;
+    // one point per game day (New York time): the day's closing total, so a busy slate is one step, not a spike
+    const byDay = new Map();
+    curvePts.forEach((p) => byDay.set(new Date(p.t).toLocaleDateString("en-CA", {timeZone: "America/New_York"}), p));
+    const points = n ? [{t: curvePts[0].t, u: 0}, ...byDay.values()] : [];
+    if (n < 2) { el.innerHTML = '<p class="sub" style="margin:0">The chart appears after a few graded picks.</p>'; return; }
+    const W = Math.max(300, el.clientWidth - 2), H = 250, L = 50, R = 14, T = 14, B = 28;
+    const ts = points.map((p) => Date.parse(p.t)), t0 = ts[0], tspan = (ts[ts.length - 1] - t0) || 1;
     const ys = points.map((p) => p.u).concat([0]);
     const lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
-    const x = (i) => P + (W - 2 * P) * i / (points.length - 1);
-    const y = (u) => P + (H - 2 * P) * (hi - u) / span;
-    const line = points.map((p, i) => `${x(i).toFixed(1)},${y(p.u).toFixed(1)}`).join(" ");
-    const last = points[points.length - 1].u;
-    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Units won over time, now ${units(last)}">
-      <line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#2A3B32" stroke-width="2" vector-effect="non-scaling-stroke"/>
-      <polyline points="${line}" fill="none" stroke="${last >= 0 ? "#4ADE80" : "#F87171"}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
-    </svg><p class="sub" style="margin:12px 0 0">${points.length} graded picks · <span class="${cls(last)} mono">${units(last)}</span> at 1% of bankroll per unit</p>`;
+    const x = (t) => L + (W - L - R) * (t - t0) / tspan;
+    const y = (u) => T + (H - T - B) * (hi - u) / span;
+    const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), nrm = raw / mag;
+    const step = (nrm < 1.5 ? 1 : nrm < 3 ? 2 : nrm < 7 ? 5 : 10) * mag;
+    let grid = "";
+    for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
+      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? "#2E6B52" : "#17342A"}" stroke-width="1"/>` +
+        `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" fill="#8FA89A" font-size="11">${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(Math.round(v * 100) / 100)}u</text>`;
+    }
+    const dayFmt = (t) => new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"});
+    let ticks = "";
+    for (let i = 0; i <= 4; i++) {
+      const t = t0 + tspan * i / 4;
+      ticks += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}" fill="#8FA89A" font-size="11">${dayFmt(t)}</text>`;
+    }
+    const line = points.map((p, i) => `${x(ts[i]).toFixed(1)},${y(p.u).toFixed(1)}`).join(" ");
+    const last = points[points.length - 1].u, col = last >= 0 ? "#39FF88" : "#FF5860";
+    el.innerHTML = `<div style="position:relative"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Units won by game date, now ${units(last)}">
+      ${grid}${ticks}
+      <defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${T}" y2="${H - B}"><stop offset="0" stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="${line} ${x(ts[ts.length - 1]).toFixed(1)},${H - B} ${x(ts[0]).toFixed(1)},${H - B}" fill="url(#cg)"/>
+      <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px ${col}66)"/>
+      <circle cx="${x(ts[ts.length - 1]).toFixed(1)}" cy="${y(last).toFixed(1)}" r="4" fill="${col}"/>
+      <line id="cx" y1="${T}" y2="${H - B}" stroke="#8FA89A" stroke-dasharray="3 3" style="display:none"/>
+    </svg><div id="ct" class="sub" style="position:absolute;top:2px;right:${R}px;display:none;background:#0F1A14;border:1px solid #22332A;border-radius:6px;padding:3px 8px;font-size:12px"></div></div>
+    <p class="sub" style="margin:8px 0 0">${n} graded picks, one point per game day \u00b7 <span class="${cls(last)} mono">${units(last)}</span> at 1% of bankroll per unit</p>`;
+    const svg = el.querySelector("svg"), cx = el.querySelector("#cx"), ct = el.querySelector("#ct");
+    svg.addEventListener("mousemove", (e) => {
+      const px = e.clientX - svg.getBoundingClientRect().left;
+      let i = ts.findIndex((t) => x(t) >= px); if (i < 0) i = ts.length - 1;
+      cx.setAttribute("x1", x(ts[i])); cx.setAttribute("x2", x(ts[i])); cx.style.display = "";
+      ct.textContent = `${dayFmt(ts[i])} \u00b7 ${units(points[i].u)}`; ct.style.display = "";
+    });
+    svg.addEventListener("mouseleave", () => { cx.style.display = "none"; ct.style.display = "none"; });
   }
 
   function pickRow(p) {
@@ -200,7 +235,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     }
     const res = p.result ? `<span class="${p.result}">${p.result.toUpperCase()} ${p.result === "void" ? "" : units(p.pnl)}</span>` : `<span class="chip">in play</span>`;
     const why = {"duplicate": "Later pick on a game already picked (Oct 27 duplicate bug)", "not posted": "Logged but never reached members (Oct 27 bet-link bug)"};
-    const dup = p.excluded ? ` <span class="chip" title="${esc(why[p.excluded] || "")}. Not counted in the record; still in the chain.">not counted: ${esc(p.excluded)}</span>` : "";
+    const dup = p.excluded ? ` <span class="chip" title="${esc(why[p.excluded] || "")}. Not counted in the record; still in the chain.">not counted: ${esc(p.excluded)}</span>`
+      : p.unposted ? ` <span class="chip" title="${esc(why["not posted"])}. Counted in the record, and marked so you can see it.">counted: never posted</span>` : "";
     return `<details class="pick" data-k="${p.result ? "graded" : "open"}"><summary>
       <span class="num">#${p.id}</span>
       <span><span class="bet">${esc(p.bet)}</span>${dup}<br><span class="game">${esc(p.game)} · ${esc(p.sport)}</span></span>
@@ -225,7 +261,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
   fetch("record.json", {cache: "no-store"}).then((r) => r.json()).then(async (d) => {
     data = d;
     if (d.join_url) { $("join").href = d.join_url; $("join").hidden = false; }
-    const o = d.record, x = d.excluded || {n: 0};
+    const o = d.record, x = d.excluded || {n: 0}, up = (d.excluded && d.excluded.unposted_counted) || {n: 0};
     $("stats").innerHTML = [
       ["Record", `${o.wins}-${o.losses}`, ""], ["Units", units(o.units), cls(o.units)], ["ROI", pct(o.roi), cls(o.roi)],
       ...(() => {
@@ -241,7 +277,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     const y = d.yesterday;
     $("substats").innerHTML = (y && y.settled ? `<b>Yesterday: ${y.wins}-${y.losses}, <span class="mono ${cls(y.units)}">${units(y.units)}</span>.</b> ` : "") +
       `${o.logged} picks counted, ${o.open} still open.` + (sports ? ` By sport: ${sports}.` : "") +
-      (x.n ? ` Not counted, by rule: ${x.duplicate ? x.duplicate + " duplicate picks from the Oct 27 bug" : ""}${x.duplicate && x.not_posted ? " and " : ""}${x.not_posted ? x.not_posted + " picks that never reached members (bet-link bug)" : ""} (${x.wins}-${x.losses}, <span class="mono ${cls(x.units)}">${units(x.units)}</span>). They're still in the chain below, marked.` : "");
+      (x.n ? ` Not counted, by rule: ${x.duplicate ? x.duplicate + " duplicate picks from the Oct 27 bug" : ""}${x.duplicate && x.not_posted ? " and " : ""}${x.not_posted ? x.not_posted + " picks that never reached members (bet-link bug)" : ""} (${x.wins}-${x.losses}, <span class="mono ${cls(x.units)}">${units(x.units)}</span>). They're still in the chain below, marked.` : "") +
+      (up.n ? ` <b>Counted, but never posted:</b> ${up.n} picks the bot logged but never posted to Discord (mostly the Oct 27 bet-link bug, Oct 23\u2013Nov 18) are counted here: ${up.wins}-${up.losses}, <span class="mono ${cls(up.units)}">${units(up.units)}</span>. Without them the record is ${o.wins - up.wins}-${o.losses - up.losses}, <span class="mono ${cls(o.units - up.units)}">${units(Math.round((o.units - up.units) * 100) / 100)}</span>. They're marked in the chain below.` : "");
     curve(d.curve);
     const hs = (d.honest && d.honest.groups) || [];
     $("tests").innerHTML = `<thead><tr><th>Bet type</th><th class="wide">Graded</th><th>Won</th><th>Odds expected</th><th class="wide">Units</th><th>Closes re-checked</th><th>Beat the close</th></tr></thead><tbody>` +
