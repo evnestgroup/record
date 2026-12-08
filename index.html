@@ -66,6 +66,9 @@ section{margin:0 0 48px}
 .tests th:first-child,.tests td:first-child{text-align:left}
 .tests th{font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.04em}
 .tests-wrap{overflow-x:auto}
+.tgroup td{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left;padding-top:16px}
+.ttotal td{font-weight:600;border-top:1px solid var(--line)}
+.tstatus{color:var(--muted);font-size:13px}
 .note{color:var(--muted);margin:12px 0 0;max-width:760px;font-size:14px}
 .how p{color:var(--muted);margin:0 0 12px;max-width:760px}
 footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color:var(--muted)}
@@ -114,6 +117,13 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     <div class="panel tests-wrap"><table class="tests" id="tests"></table></div>
     <p class="note"><b style="color:var(--ink)">Won vs. fair odds</b> compares wins with what Pinnacle's no-vig price said each pick's chance was. A real edge wins at least that often; luck can't hide for long here. <b style="color:var(--ink)">Beat the close</b> only counts closing prices we actually re-checked before the game. Until Nov 17 many weren't, and they just repeated the price at posting, which made our old "beat the close" number look better than it was.</p>
     <p class="note">What this shows so far: moneylines have won about as often as the odds said, and they've made money. Props haven't: they've won less often than the odds said. There's no "beat the close" number for props because Pinnacle's prop prices mostly never move, so beating one proves nothing (the all-picks row leaves props out of that column too). Since Nov 26, props also have to beat the betting exchanges' price before they're posted, and NHL props were dropped on Dec 6 after they lost in every way we sliced them.</p>
+  </section>
+
+  <section id="tested" hidden>
+    <h2>Tested in the background, never posted</h2>
+    <div class="panel tests-wrap"><table class="tests" id="testedtbl"></table></div>
+    <p class="note"><b style="color:var(--ink)">These are not picks and they are not in the record.</b> Since <span id="testedsince"></span> the bot has also priced bets our rules skip, wrote them down before the game and graded them like real picks, so a rule change gets tested before any member's money is on it. They are never posted to Discord and they are not part of the units, the chain or the tests above. Each is counted at 1 unit, while the record's units are stakes, so the two are different scales. Every test with a graded bet is listed, the losers too, and the "All" rows add up every one.</p>
+    <p class="note">Small samples: a test that wins for a few days often doesn't hold up once it's live, which is why "now posted" only means a lane started posting. Its results count from that day and show up in the record above, and that is the number to judge it by.</p>
   </section>
 
   <section>
@@ -178,19 +188,26 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     return {ok: true, checked, head: prev};
   }
 
-  let curvePts = [];
-  function curve(points) { curvePts = points; drawCurve(); }
+  let curvePts = [], testedData = null;
+  function curve(points, tested) { curvePts = points; testedData = tested && tested.curves ? tested : null; drawCurve(); }
   window.addEventListener("resize", () => { clearTimeout(window._curveT); window._curveT = setTimeout(drawCurve, 120); });
+  const TCOL = {moneyline: "#F2B544", prop: "#7DB7FF"};
   function drawCurve() {
     const el = $("curve"), n = curvePts.length;
     // one point per game day (New York time): the day's closing total, so a busy slate is one step, not a spike
+    const dayKey = (t) => new Date(t).toLocaleDateString("en-CA", {timeZone: "America/New_York"});
+    const perDay = (pts) => { const m = new Map(); pts.forEach((p) => m.set(dayKey(p.t), p)); return [...m.values()]; };
     const byDay = new Map();
-    curvePts.forEach((p) => byDay.set(new Date(p.t).toLocaleDateString("en-CA", {timeZone: "America/New_York"}), p));
+    curvePts.forEach((p) => byDay.set(dayKey(p.t), p));
     const points = n ? [{t: curvePts[0].t, u: 0}, ...byDay.values()] : [];
     if (n < 2) { el.innerHTML = '<p class="sub" style="margin:0">The chart appears after a few graded picks.</p>'; return; }
-    const W = Math.max(300, el.clientWidth - 2), H = 250, L = 50, R = 14, T = 14, B = 28;
-    const ts = points.map((p) => Date.parse(p.t)), t0 = ts[0], tspan = (ts[ts.length - 1] - t0) || 1;
-    const ys = points.map((p) => p.u).concat([0]);
+    // Bets tested in the background (never posted, 1u each): dashed lines that start at 0 where testing began, separate from the record line
+    const tl = testedData ? Object.keys(testedData.curves).map((k) => ({key: k, title: (testedData.titles || {})[k] || k, pts: perDay(testedData.curves[k])})).filter((s) => s.pts.length > 1) : [];
+    const W = Math.max(300, el.clientWidth - 2), H = 340, L = 50, R = 14, T = 22, B = 28;
+    const ts = points.map((p) => Date.parse(p.t)), t0 = ts[0];
+    const tEnd = Math.max(ts[ts.length - 1], ...tl.map((s) => Date.parse(s.pts[s.pts.length - 1].t)));
+    const tspan = (tEnd - t0) || 1;
+    const ys = points.map((p) => p.u).concat([0], ...tl.map((s) => s.pts.map((p) => p.u)));
     const lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
     const x = (t) => L + (W - L - R) * (t - t0) / tspan;
     const y = (u) => T + (H - T - B) * (hi - u) / span;
@@ -199,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     let grid = "";
     for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
       grid += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? "#2E6B52" : "#17342A"}" stroke-width="1"/>` +
-        `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" fill="#8FA89A" font-size="11">${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(Math.round(v * 100) / 100)}u</text>`;
+        `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" fill="#8FA89A" font-size="11">${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(Math.round(v * 100) / 100)}u</text>`;
     }
     const dayFmt = (t) => new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"});
     let ticks = "";
@@ -209,23 +226,57 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     }
     const line = points.map((p, i) => `${x(ts[i]).toFixed(1)},${y(p.u).toFixed(1)}`).join(" ");
     const last = points[points.length - 1].u, col = last >= 0 ? "#39FF88" : "#FF5860";
+    let testSvg = "", legend = "";
+    if (tl.length) {
+      const ts0 = Date.parse(testedData.since), mx = x(ts0);
+      testSvg += `<line x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke="#8FA89A" stroke-width="1" stroke-dasharray="2 4"/>` +
+        `<text x="${(mx - 6).toFixed(1)}" y="${T - 6}" text-anchor="end" fill="#8FA89A" font-size="11">${dayFmt(ts0)}: background tests begin</text>`;
+      tl.forEach((s) => {
+        const c = TCOL[s.key] || "#7DB7FF", sp = [{t: testedData.since, u: 0}, ...s.pts.filter((p) => Date.parse(p.t) > ts0 || p.u !== 0)];
+        const pl = sp.map((p) => `${x(Date.parse(p.t)).toFixed(1)},${y(p.u).toFixed(1)}`).join(" ");
+        const lu = sp[sp.length - 1];
+        testSvg += `<polyline points="${pl}" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="6 4" stroke-linejoin="round"/>` +
+          `<circle cx="${x(Date.parse(lu.t)).toFixed(1)}" cy="${y(lu.u).toFixed(1)}" r="3.5" fill="${c}"/>`;
+        s.last = lu.u; s.col = c; s.sp = sp;
+      });
+      legend = `<p class="sub" style="margin:8px 0 0"><span style="color:${col}">━</span> Posted picks, the record (<span class="${cls(last)} mono">${units(last)}</span>)` +
+        tl.map((s) => ` · <span style="color:${s.col}">╌╌</span> ${esc(s.title)}, never posted (<span class="${cls(s.last)} mono">${units(s.last)}</span> at 1u each)`).join("") +
+        `. The dashed lines are not part of the record: see <a href="#tested">tested in the background</a> below.</p>`;
+    }
     el.innerHTML = `<div style="position:relative"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Units won by game date, now ${units(last)}">
       ${grid}${ticks}
       <defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${T}" y2="${H - B}"><stop offset="0" stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
       <polygon points="${line} ${x(ts[ts.length - 1]).toFixed(1)},${H - B} ${x(ts[0]).toFixed(1)},${H - B}" fill="url(#cg)"/>
       <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px ${col}66)"/>
       <circle cx="${x(ts[ts.length - 1]).toFixed(1)}" cy="${y(last).toFixed(1)}" r="4" fill="${col}"/>
+      ${testSvg}
       <line id="cx" y1="${T}" y2="${H - B}" stroke="#8FA89A" stroke-dasharray="3 3" style="display:none"/>
     </svg><div id="ct" class="sub" style="position:absolute;top:2px;right:${R}px;display:none;background:#0F1A14;border:1px solid #22332A;border-radius:6px;padding:3px 8px;font-size:12px"></div></div>
-    <p class="sub" style="margin:8px 0 0">${n} graded picks, one point per game day \u00b7 <span class="${cls(last)} mono">${units(last)}</span> at 1% of bankroll per unit</p>`;
+    <p class="sub" style="margin:8px 0 0">${n} graded picks, one point per game day · <span class="${cls(last)} mono">${units(last)}</span> at 1% of bankroll per unit</p>${legend}`;
     const svg = el.querySelector("svg"), cx = el.querySelector("#cx"), ct = el.querySelector("#ct");
+    const at = (pts, t) => { let v = null; for (const p of pts) { if (Date.parse(p.t) <= t) v = p.u; else break; } return v; };
     svg.addEventListener("mousemove", (e) => {
       const px = e.clientX - svg.getBoundingClientRect().left;
       let i = ts.findIndex((t) => x(t) >= px); if (i < 0) i = ts.length - 1;
-      cx.setAttribute("x1", x(ts[i])); cx.setAttribute("x2", x(ts[i])); cx.style.display = "";
-      ct.textContent = `${dayFmt(ts[i])} \u00b7 ${units(points[i].u)}`; ct.style.display = "";
+      const tt = Math.min(Math.max(t0 + (px - L) / (W - L - R) * tspan, t0), tEnd);
+      cx.setAttribute("x1", x(tt)); cx.setAttribute("x2", x(tt)); cx.style.display = "";
+      const rec = at(points, tt);
+      ct.innerHTML = `${dayFmt(tt)} · record ${units(rec == null ? points[i].u : rec)}` +
+        tl.map((s) => { const v = at(s.sp, tt); return v == null ? "" : ` · <span style="color:${s.col}">${esc(s.title.replace(" tests", ""))} test ${units(v)}</span>`; }).join("");
+      ct.style.display = "";
     });
     svg.addEventListener("mouseleave", () => { cx.style.display = "none"; ct.style.display = "none"; });
+  }
+
+  function renderTested(t) {
+    const sec = $("tested"), has = t && t.lanes && Object.keys(t.lanes).length;
+    sec.hidden = !has;
+    if (!has) return;
+    const rows = Object.keys(t.lanes).map((k) => `<tr class="tgroup"><td colspan="6">${esc((t.titles || {})[k] || k)}</td></tr>` +
+      t.lanes[k].map((l) => `<tr${l.total ? ' class="ttotal"' : ""}><td>${esc(l.name)}</td><td class="wide tstatus">${esc(l.status)}</td><td class="mono">${l.graded}</td>` +
+        `<td class="mono">${l.wins}</td><td class="mono">${l.expected_wins.toFixed(1)}</td><td class="mono ${cls(l.units)}">${units(l.units)}</td></tr>`).join("")).join("");
+    $("testedtbl").innerHTML = `<thead><tr><th>Test</th><th class="wide">Status</th><th>Graded</th><th>Won</th><th>Odds expected</th><th>Units at 1u</th></tr></thead><tbody>${rows}</tbody>`;
+    $("testedsince").textContent = day(t.since).replace(/,.*$/, "");
   }
 
   function pickRow(p) {
@@ -279,7 +330,8 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
       `${o.logged} picks counted, ${o.open} still open.` + (sports ? ` By sport: ${sports}.` : "") +
       (x.n ? ` Not counted, by rule: ${x.duplicate ? x.duplicate + " duplicate picks from the Oct 27 bug" : ""}${x.duplicate && x.not_posted ? " and " : ""}${x.not_posted ? x.not_posted + " picks that never reached members (bet-link bug)" : ""} (${x.wins}-${x.losses}, <span class="mono ${cls(x.units)}">${units(x.units)}</span>). They're still in the chain below, marked.` : "") +
       (up.n ? ` <b>Counted, but never posted:</b> ${up.n} picks the bot logged but never posted to Discord (mostly the Oct 27 bet-link bug, Oct 23\u2013Nov 18) are counted here: ${up.wins}-${up.losses}, <span class="mono ${cls(up.units)}">${units(up.units)}</span>. Without them the record is ${o.wins - up.wins}-${o.losses - up.losses}, <span class="mono ${cls(o.units - up.units)}">${units(Math.round((o.units - up.units) * 100) / 100)}</span>. They're marked in the chain below.` : "");
-    curve(d.curve);
+    curve(d.curve, d.tested);
+    renderTested(d.tested);
     const hs = (d.honest && d.honest.groups) || [];
     $("tests").innerHTML = `<thead><tr><th>Bet type</th><th class="wide">Graded</th><th>Won</th><th>Odds expected</th><th class="wide">Units</th><th>Closes re-checked</th><th>Beat the close</th></tr></thead><tbody>` +
       hs.map((h) => `<tr><td>${esc(h.name)}</td><td class="mono wide">${h.graded}</td><td class="mono">${h.wins}</td><td class="mono">${h.expected_wins.toFixed(1)}</td>
