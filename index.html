@@ -3,64 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EV Nest — Verified record</title>
-<meta name="description" content="Every EV Nest pick, logged before the game and hash-chained. Checked in your browser.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1A14'/%3E%3Cpath fill='%23F2B544' d='M32 8c10 0 14 13 14 21H18c0-8 4-21 14-21z'/%3E%3Cpath fill='%233FA36F' d='M8 33h48c0 13-11 23-24 23S8 46 8 33z'/%3E%3C/svg%3E">
+<title>EV Nest — Every pick, posted before the game</title>
+<meta name="description" content="Every EV Nest pick, posted before the game with its price, wins and losses. Hash-chained and checked in your browser.">
+<meta property="og:title" content="EV Nest — the public record">
+<meta property="og:description" content="Every pick posted before the game. Wins, losses, closing line value. Nothing deleted.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161A'/%3E%3Cpath fill='%23E7C06A' d='M32 8c10 0 14 13 14 21H18c0-8 4-21 14-21z'/%3E%3Cpath fill='%23C9CDD4' d='M8 33h48c0 13-11 23-24 23S8 46 8 33z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-:root{--surface:#06120F;--raised:#0C201B;--line:#1E4A38;--ink:#EEF3EE;--muted:#9DB0A5;--moss:#3FA36F;--canopy:#0F4A33;--yolk:#FFB62E;--on-yolk:#13201A;--shell:#E9E1CF;--edge:#39FF88;--loss:#FF5860;--gold:linear-gradient(180deg,#FFE278,#FFA028);
+/* Dec 20 revamp: graphite + gold (the brand cards), plain-English record first, the proof one click down. */
+:root{--bg:#0D0E11;--raised:#16181C;--raised2:#1B1E23;--line:#2A2E35;--ink:#F3F0E9;--muted:#A2A6AE;--dim:#73777F;
+--gold:#E7C06A;--gold2:#B88A2E;--goldg:linear-gradient(180deg,#F6DC93,#C8952F);--on-gold:#1A1406;
+--win:#4ADE80;--loss:#F87171;
 --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box}
-html{background:var(--surface)}
-body{margin:0;background:radial-gradient(900px 460px at 50% -140px,rgba(57,255,136,.16),transparent 70%),radial-gradient(620px 320px at 100% 0,rgba(255,160,40,.09),transparent 70%) no-repeat,var(--surface);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:var(--moss)}a:hover{color:var(--edge)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0}
-.brand{display:flex;align-items:center;gap:10px;font:600 22px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.brand svg{width:36px;height:36px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:12px;background:var(--gold);box-shadow:0 6px 22px rgba(255,160,40,.28);color:var(--on-yolk);font:600 16px/1 var(--display);text-decoration:none}
-.btn:hover{color:var(--on-yolk);filter:brightness(1.06)}
-h1{font:600 clamp(40px,7vw,72px)/1 var(--display);letter-spacing:-.03em;margin:40px 0 16px}
-h1 span{background:var(--gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--yolk)}
-h2{font:600 26px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 16px}
-.lede{font-size:19px;color:var(--muted);max-width:640px;margin:0 0 32px}
-.verify{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#0F4A33,#0B2A20);border:1px solid #1E6848;color:var(--shell);border-radius:12px;padding:14px 18px;font-size:15px;margin-bottom:24px}
-.verify b{font-family:var(--display);font-weight:600;font-size:17px}
-.verify.bad{background:#4a1d1d}
-.verify code{font-family:var(--mono);font-size:13px;opacity:.85;word-break:break-all}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:12px}
-.stat{background:linear-gradient(180deg,#0F2B24,var(--raised));border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-.stat .k{font-size:13px;color:var(--muted)}
-.stat .v{font:500 28px/1.2 var(--mono);margin-top:6px}
-.stat .n{font-size:12px;color:var(--muted);margin-top:4px}
-.sub{font-size:14px;color:var(--muted);margin:0 0 40px}
-.pos{color:var(--edge)}.neg{color:var(--loss)}
-.stat .v.pos{text-shadow:0 0 18px rgba(57,255,136,.35)}
-section{margin:0 0 48px}
-.panel{background:linear-gradient(180deg,#0E2721,var(--raised));border:1px solid var(--line);border-radius:20px;padding:24px}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 420px at 50% -160px,rgba(231,192,106,.13),transparent 70%),
+  repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0 1px,transparent 1px 3px),var(--bg)}
+a{color:var(--gold)}a:hover{color:#F6DC93}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font:600 21px/1 var(--display);letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand svg{width:34px;height:34px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:12px;font:600 15px/1 var(--display);text-decoration:none;white-space:nowrap}
+.btn.gold{background:var(--goldg);color:var(--on-gold);box-shadow:0 6px 22px rgba(200,149,47,.25)}
+.btn.gold:hover{color:var(--on-gold);filter:brightness(1.05)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.02)}
+.btn.ghost:hover{border-color:var(--gold2);color:var(--ink)}
+h1{font:600 clamp(36px,6.4vw,64px)/1.02 var(--display);letter-spacing:-.035em;margin:34px 0 14px;max-width:820px}
+h1 span{background:var(--goldg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--gold)}
+h2{font:600 24px/1.2 var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.kick{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.lede{font-size:18px;color:var(--muted);max-width:640px;margin:0 0 22px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:26px;background:rgba(255,255,255,.02)}
+.badge b{color:var(--win);font-weight:600}.badge.bad b{color:var(--loss)}
+.badge code{font:500 12px var(--mono);color:var(--dim)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 10px}
+.tile{background:linear-gradient(180deg,var(--raised2),var(--raised));border:1px solid var(--line);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden}
+.tile.hero{border-color:rgba(231,192,106,.45)}
+.tile.hero:before{content:"";position:absolute;inset:0 0 auto 0;height:2px;background:var(--goldg)}
+.tile .k{font-size:13px;color:var(--muted)}
+.tile .v{font:500 30px/1.15 var(--mono);margin-top:6px;letter-spacing:-.01em}
+.tile .n{font-size:12px;color:var(--dim);margin-top:4px}
+.fine{font-size:13px;color:var(--dim);margin:0 0 44px;max-width:820px}
+.pos{color:var(--win)}.neg{color:var(--loss)}
+section{margin:0 0 52px}
+.sub{color:var(--muted);margin:0 0 16px;max-width:720px;font-size:15px}
+.panel{background:linear-gradient(180deg,var(--raised2),var(--raised));border:1px solid var(--line);border-radius:18px;padding:20px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tabs button,.filters button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
+.tabs button[aria-pressed="true"],.filters button[aria-pressed="true"]{background:var(--goldg);color:var(--on-gold);border-color:transparent;font-weight:600}
 #curve svg{display:block;max-width:100%;height:auto}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.acct .name{font:600 20px/1.2 var(--display)}
-.acct .bal{font:500 34px/1.2 var(--mono);margin:8px 0 4px}
-.acct .meta{font-size:14px;color:var(--muted)}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.filters button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 14px var(--sans);cursor:pointer}
-.filters button[aria-pressed="true"]{background:linear-gradient(180deg,#2BE07F,#14A862);color:#04130C;border-color:transparent}
-.pick{border-top:1px solid var(--line)}
-.pick summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 120px 72px 80px 96px 80px;gap:12px;align-items:center;padding:14px 4px}
-.pick summary::-webkit-details-marker{display:none}
-.pick summary:hover{background:#0E2A22}
-.num{font:500 14px var(--mono);color:var(--muted)}
-.bet{font-weight:600}.game{font-size:13px;color:var(--muted)}
-.mono{font-family:var(--mono);font-weight:500;font-size:14px}
-.chip{display:inline-block;font:500 12px var(--mono);padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
-.win{color:var(--edge)}.loss{color:var(--loss)}.void{color:var(--muted)}
-.sealed summary{color:var(--muted)}
-.body{padding:4px 4px 18px 72px;font-size:13px;color:var(--muted)}
-.body code{display:block;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0 10px;word-break:break-all;white-space:pre-wrap}
-.head{display:grid;grid-template-columns:56px minmax(0,1fr) 120px 72px 80px 96px 80px;gap:12px;padding:0 4px 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.more{margin-top:16px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend b{font:500 15px var(--mono)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier .size{font:600 26px/1 var(--display);color:var(--gold)}
+.tier .what{font-size:14px;color:var(--muted);margin-top:8px}
+.tier .rec{font:500 13px var(--mono);margin-top:10px;color:var(--dim)}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rules li{background:linear-gradient(180deg,var(--raised2),var(--raised));border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 54px;position:relative;font-size:15px;color:var(--muted)}
+.rules li b{color:var(--ink);display:block;font-weight:600;margin-bottom:2px}
+.rules li:before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:8px;background:rgba(231,192,106,.12);color:var(--gold);font:600 14px/26px var(--display);text-align:center}
+details.fold{border:1px solid var(--line);border-radius:16px;background:var(--raised);margin:0 0 12px}
+details.fold>summary{cursor:pointer;list-style:none;padding:16px 20px;font:600 17px var(--display);display:flex;justify-content:space-between;align-items:center;gap:12px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+details.fold[open]>summary:after{content:"−"}
+details.fold>summary small{font:400 13px var(--sans);color:var(--dim);margin-left:auto;margin-right:10px}
+.foldbody{padding:0 20px 20px}
 .tests{width:100%;border-collapse:collapse;font-size:14px}
 .tests th,.tests td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .tests th:first-child,.tests td:first-child{text-align:left}
@@ -70,14 +83,34 @@ section{margin:0 0 48px}
 .ttotal td{font-weight:600;border-top:1px solid var(--line)}
 .tstatus{color:var(--muted);font-size:13px}
 .note{color:var(--muted);margin:12px 0 0;max-width:760px;font-size:14px}
-.how p{color:var(--muted);margin:0 0 12px;max-width:760px}
-footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color:var(--muted)}
-@media (max-width:760px){
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tests{font-size:13px}
- .tests th,.tests td{padding:8px 5px;white-space:normal}
- .tests .wide{display:none}
- .cols{grid-template-columns:minmax(0,1fr)}
+.acct .name{font:600 18px/1.2 var(--display)}
+.acct .bal{font:500 30px/1.2 var(--mono);margin:8px 0 4px}
+.acct .meta{font-size:13px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pick{border-top:1px solid var(--line)}
+.pick summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:56px minmax(0,1fr) 120px 72px 80px 104px 72px;gap:12px;align-items:center;padding:13px 4px}
+.pick summary::-webkit-details-marker{display:none}
+.pick summary:hover{background:rgba(255,255,255,.025)}
+.num{font:500 13px var(--mono);color:var(--dim)}
+.bet{font-weight:600}.game{font-size:13px;color:var(--muted)}
+.mono{font-family:var(--mono);font-weight:500;font-size:14px}
+.chip{display:inline-block;font:500 12px var(--mono);padding:3px 8px;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+.win{color:var(--win)}.loss{color:var(--loss)}.void{color:var(--muted)}
+.sealed summary{color:var(--muted)}
+.body{padding:4px 4px 18px 72px;font-size:13px;color:var(--muted)}
+.body code{display:block;font-family:var(--mono);font-size:12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0 10px;word-break:break-all;white-space:pre-wrap}
+.head{display:grid;grid-template-columns:56px minmax(0,1fr) 120px 72px 80px 104px 72px;gap:12px;padding:0 4px 8px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.more{margin-top:16px}
+.join{text-align:center;padding:34px 22px}
+.join h2{font-size:28px}
+.join .cta{justify-content:center;margin-top:16px}
+footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color:var(--dim)}
+@media (max-width:820px){
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .grid3,.grid2,.rules{grid-template-columns:minmax(0,1fr)}
+ .tile .v{font-size:25px}
+ header .cta .ghost{display:none}
+ .tests{font-size:13px}.tests th,.tests td{padding:8px 5px;white-space:normal}.tests .wide{display:none}
  .head{display:none}
  .pick summary{grid-template-columns:44px minmax(0,1fr) auto;row-gap:4px}
  .pick summary .c-venue,.pick summary .c-ev{display:none}
@@ -92,47 +125,77 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
 <div class="wrap">
 <header>
   <a class="brand" href="./" aria-label="EV Nest home">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="t"><rect width="64" height="33"/></clipPath><clipPath id="b"><path d="M6 35H58C58 49 46 59 32 59C18 59 6 49 6 35Z"/></clipPath></defs><path clip-path="url(#t)" fill="#F2B544" fill-rule="evenodd" d="M32 6C42.5 6 47 20 47 29C47 38 40.5 44 32 44C23.5 44 17 38 17 29C17 20 21.5 6 32 6ZM30.5 16.5H33.5V21.5H38.5V24.5H33.5V29.5H30.5V24.5H25.5V21.5H30.5Z"/><g clip-path="url(#b)" fill="#3FA36F"><rect y="35" width="64" height="6.5"/><rect y="44" width="64" height="6.5"/><rect y="53" width="64" height="7"/></g></svg>
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F6DC93"/><stop offset="1" stop-color="#C8952F"/></linearGradient><clipPath id="t"><rect width="64" height="33"/></clipPath><clipPath id="b"><path d="M6 35H58C58 49 46 59 32 59C18 59 6 49 6 35Z"/></clipPath></defs><path clip-path="url(#t)" fill="url(#gg)" fill-rule="evenodd" d="M32 6C42.5 6 47 20 47 29C47 38 40.5 44 32 44C23.5 44 17 38 17 29C17 20 21.5 6 32 6ZM30.5 16.5H33.5V21.5H38.5V24.5H33.5V29.5H30.5V24.5H25.5V21.5H30.5Z"/><g clip-path="url(#b)" fill="#C9CDD4"><rect y="35" width="64" height="6.5"/><rect y="44" width="64" height="6.5"/><rect y="53" width="64" height="7"/></g></svg>
     EV Nest
   </a>
-  <a class="btn" id="join" href="#" hidden>Join free</a>
+  <div class="cta"><a class="btn ghost" id="pro" href="#" hidden>Nest Pro</a><a class="btn gold" id="join" href="#" hidden>Join the Discord free</a></div>
 </header>
 
 <main>
-  <h1>Every pick. <span>Verified.</span></h1>
-  <p class="lede">Each pick is logged before the game with its exact price, then fingerprinted together with the pick before it. This page re-checks the whole chain in your browser, right now.</p>
+  <p class="kick">The public record</p>
+  <h1>Every pick, posted <span>before the game.</span></h1>
+  <p class="lede">Wins and losses. The price we posted, the price it closed at, and the result. Nothing deleted, nothing back-dated.</p>
+  <div class="badge" id="verify" role="status"><b>Checking the record…</b></div>
 
-  <div class="verify" id="verify" role="status"><b>Checking the chain…</b></div>
-
-  <div class="stats" id="stats"></div>
-  <p class="sub" id="substats"></p>
+  <div class="tiles" id="tiles"></div>
+  <p class="fine" id="fine"></p>
 
   <section>
-    <h2>Units over time</h2>
-    <div class="panel" id="curve"></div>
+    <p class="kick">Units over time</p>
+    <h2 id="curvetitle">Moneylines, our core bet</h2>
+    <p class="sub" id="curvesub"></p>
+    <div class="tabs" role="group" aria-label="Bet type">
+      <button type="button" data-k="ml" aria-pressed="true">Moneylines</button>
+      <button type="button" data-k="all" aria-pressed="false">All picks</button>
+      <button type="button" data-k="prop" aria-pressed="false">Props</button>
+      <button type="button" data-k="line" aria-pressed="false">Spreads &amp; totals</button>
+    </div>
+    <div class="panel"><div id="curve"></div><div class="legend" id="legend"></div></div>
   </section>
 
   <section>
-    <h2>Is the edge real? Two stricter tests</h2>
-    <div class="panel tests-wrap"><table class="tests" id="tests"></table></div>
-    <p class="note"><b style="color:var(--ink)">Won vs. fair odds</b> compares wins with what Pinnacle's no-vig price said each pick's chance was. A real edge wins at least that often; luck can't hide for long here. <b style="color:var(--ink)">Beat the close</b> only counts closing prices we actually re-checked before the game. Until Nov 17 many weren't, and they just repeated the price at posting, which made our old "beat the close" number look better than it was.</p>
-    <p class="note">What this shows so far: moneylines have won about as often as the odds said, and they've made money. Props haven't: they've won less often than the odds said. There's no "beat the close" number for props because Pinnacle's prop prices mostly never move, so beating one proves nothing (the all-picks row leaves props out of that column too). Since Nov 26, props also have to beat the betting exchanges' price before they're posted, and NHL props were dropped on Dec 6 after they lost in every way we sliced them.</p>
-  </section>
-
-  <section id="tested" hidden>
-    <h2>Tested in the background, never posted</h2>
-    <div class="panel tests-wrap"><table class="tests" id="testedtbl"></table></div>
-    <p class="note"><b style="color:var(--ink)">These are not picks and they are not in the record.</b> Since <span id="testedsince"></span> the bot has also priced bets our rules skip, wrote them down before the game and graded them like real picks, so a rule change gets tested before any member's money is on it. They are never posted to Discord and they are not part of the units, the chain or the tests above. Each is counted at 1 unit, while the record's units are stakes, so the two are different scales. Every test with a graded bet is listed, the losers too, and the "All" rows add up every one.</p>
-    <p class="note">Small samples: a test that wins for a few days often doesn't hold up once it's live, which is why "now posted" only means a lane started posting. Its results count from that day and show up in the record above, and that is the number to judge it by.</p>
+    <p class="kick">New since Dec 20</p>
+    <h2>Three stake sizes, set by track record</h2>
+    <p class="sub">We used to size each bet by how big the edge looked. The record showed the biggest edges were the least reliable, so stakes now follow what has actually won. 1 unit = 1% of your bankroll.</p>
+    <div class="grid3" id="tiers"></div>
+    <p class="note" id="tiersince"></p>
   </section>
 
   <section>
-    <h2>Bankroll challenges</h2>
-    <div class="cols" id="accts"></div>
+    <p class="kick">Before you tail</p>
+    <h2>How to follow without getting burned</h2>
+    <p class="sub">+EV is a long game. These are the rules we'd give a friend.</p>
+    <ol class="rules" id="rules"></ol>
   </section>
 
   <section>
-    <h2>Every pick</h2>
+    <p class="kick">For the skeptics</p>
+    <h2>The proof, in full</h2>
+    <p class="sub">Open any of these. It's the same data, with every loser left in.</p>
+    <details class="fold"><summary>Is the edge real? Two stricter tests <small id="foldtests"></small></summary><div class="foldbody">
+      <div class="tests-wrap"><table class="tests" id="tests"></table></div>
+      <p class="note"><b style="color:var(--ink)">Won vs. fair odds</b> compares wins with what Pinnacle's no-vig price said each pick's chance was. A real edge wins at least that often. <b style="color:var(--ink)">Beat the close</b> only counts closing prices we actually re-checked before the game (since Nov 17).</p>
+      <p class="note">So far, moneylines have won as often as the odds said and made money. Props have won less often than the odds said. That's why props now have to beat the betting exchanges too, NHL props were dropped on Dec 6, and props get the smallest stakes.</p>
+    </div></details>
+    <details class="fold"><summary>By sport, and what isn't counted <small id="foldsport"></small></summary><div class="foldbody"><p class="note" id="bysport" style="margin-top:0"></p></div></details>
+    <details class="fold" id="testedfold" hidden><summary>Tested in the background, never posted <small id="foldtested"></small></summary><div class="foldbody">
+      <div class="tests-wrap"><table class="tests" id="testedtbl"></table></div>
+      <p class="note"><b style="color:var(--ink)">These are not picks and they are not in the record.</b> Since <span id="testedsince"></span> the bot also prices bets our rules skip and grades them like real picks, so a rule change gets tested before any member's money is on it. Each is counted at 1 unit. Small samples: a test that wins for a few days often doesn't hold up.</p>
+    </div></details>
+    <details class="fold"><summary>Bankroll challenges <small>paper bankrolls that bet every pick</small></summary><div class="foldbody">
+      <div class="grid2" id="accts"></div>
+      <p class="note">Both started Oct 21 and still use the old edge-based (Kelly) sizing, so they show what that rule did, losers included.</p>
+    </div></details>
+    <details class="fold"><summary>How to check it yourself <small>no trust needed</small></summary><div class="foldbody">
+      <p class="note" style="margin-top:0">Each pick's fingerprint is the SHA-256 of the text shown when you open it. That text starts with the previous pick's fingerprint, so changing, removing or back-dating any pick breaks every fingerprint after it. This page re-checks the whole chain in your browser on every visit. You can also download <a href="record.json">record.json</a> and hash it with any tool.</p>
+      <p class="note"><b style="color:var(--ink)">Sealed picks</b> are for games that haven't started: only the fingerprint shows until kickoff, so paid picks aren't given away, but it's public before the game. Results and closing line value are added after each game and aren't part of the fingerprint.</p>
+    </div></details>
+  </section>
+
+  <section>
+    <p class="kick">Every pick</p>
+    <h2>The full list</h2>
+    <p class="sub">Newest first. Tap a pick to see the exact text it was fingerprinted from.</p>
     <div class="filters" role="group" aria-label="Filter picks">
       <button type="button" data-f="all" aria-pressed="true">All</button>
       <button type="button" data-f="graded" aria-pressed="false">Graded</button>
@@ -140,38 +203,38 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     </div>
     <div class="head" aria-hidden="true"><span>#</span><span>Pick</span><span>Book</span><span>Price</span><span>Edge</span><span>Result</span><span>CLV</span></div>
     <div id="picks"></div>
-    <button type="button" class="btn more" id="more" hidden>Show more</button>
+    <button type="button" class="btn ghost more" id="more" hidden>Show more</button>
   </section>
 
-  <section class="how">
-    <h2>How to check it yourself</h2>
-    <p>Each pick's fingerprint is the SHA-256 of the text shown when you open it. That text starts with the previous pick's fingerprint, so changing, removing or back-dating any pick breaks every fingerprint after it. Open a pick to see its text, or download <a href="record.json">record.json</a> and hash it with any tool.</p>
-    <p><b style="color:var(--ink)">Sealed picks</b> are for games that haven't started. Only their fingerprint is shown until kickoff. It's published before the game, so it couldn't have been made after.</p>
-    <p>Results and closing line value are added after each game and aren't part of the fingerprint. They come from the final score and Pinnacle's last price before the game. A "–" in the CLV column means that pick's closing price wasn't re-checked before the game, so it isn't counted.</p>
+  <section class="panel join">
+    <h2>See tonight's picks before the games</h2>
+    <p class="sub" style="margin:0 auto">The free Discord gets the morning long shots, the evening props and this record. Nest Pro gets every pick the moment it's found.</p>
+    <div class="cta"><a class="btn gold" id="join2" href="#" hidden>Join the Discord free</a><a class="btn ghost" id="pro2" href="#" hidden>Nest Pro</a></div>
   </section>
 </main>
 
 <footer>
   <p id="updated"></p>
-  <p>Paper-tracked results, not real-money bets. Not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-GAMBLER (NY: 1-877-8-HOPENY).</p>
+  <p>Paper-tracked results at the posted stakes, not real-money bets. Past results don't guarantee future ones. Not betting advice. 21+. If you or someone you know has a gambling problem, call 1-800-GAMBLER (NY: 1-877-8-HOPENY).</p>
 </footer>
 </div>
 
 <script>
 (function () {
   const $ = (id) => document.getElementById(id);
-  const pct = (x, d = 1) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
-  const units = (x) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(2) + "u";
+  const pct = (x, d = 1) => x == null || !isFinite(x) ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x * 100).toFixed(d) + "%";
+  const units = (x, d = 2) => x == null ? "–" : (x >= 0 ? "+" : "−") + Math.abs(x).toFixed(d) + "u";
   const money = (x) => (x < 0 ? "−$" : "$") + Math.abs(x).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cls = (x) => x == null ? "" : x >= 0 ? "pos" : "neg";
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const day = (iso) => new Date(iso).toLocaleString("en-US", {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
+  const dayOnly = (iso) => new Date(iso).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"});
+  const KIND = {ml: "Moneylines", all: "All picks", prop: "Props", line: "Spreads & totals"};
 
   async function sha256(text) {
     const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   }
-
   async function verify(picks) {
     if (!(window.crypto && crypto.subtle)) return {ok: null};
     let prev = "GENESIS", checked = 0;
@@ -188,82 +251,113 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     return {ok: true, checked, head: prev};
   }
 
-  let curvePts = [];
-  function curve(points) { curvePts = points; drawCurve(); }
-  window.addEventListener("resize", () => { clearTimeout(window._curveT); window._curveT = setTimeout(drawCurve, 120); });
+  // graded, counted picks (what the record adds up)
+  let graded = [];
+  const kindOf = (p) => p.kind || (/ ML$| to win|^Draw/.test(p.bet) ? "ml" : / (Over|Under) [\d.]+ \D/.test(p.bet) ? "prop" : "line");
+  function sum(rs) {
+    const w = rs.filter((p) => p.result === "win").length, u = rs.reduce((a, p) => a + p.pnl, 0), risk = rs.reduce((a, p) => a + p.stake, 0);
+    return {n: rs.length, w, l: rs.length - w, u: Math.round(u * 100) / 100, roi: risk ? u / risk : null,
+            exp: rs.reduce((a, p) => a + p.fair, 0)};
+  }
+  function series(rs) {     // running units, one point per pick in game order
+    let u = 0;
+    return rs.slice().sort((a, b) => (a.starts < b.starts ? -1 : a.starts > b.starts ? 1 : a.id - b.id)).map((p) => ({t: p.starts, u: (u += p.pnl)}));
+  }
+  function worst(pts) {     // deepest peak-to-trough drop
+    let peak = 0, pt = null, best = {d: 0};
+    pts.forEach((p) => { if (p.u > peak) { peak = p.u; pt = p.t; } if (peak - p.u > best.d) best = {d: peak - p.u, from: pt, to: p.t}; });
+    return best;
+  }
+
+  let curveKind = "ml", curvePts = [];
+  window.addEventListener("resize", () => { clearTimeout(window._ct); window._ct = setTimeout(drawCurve, 120); });
+  function setCurve(k) {
+    curveKind = k;
+    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+    const rs = k === "all" ? graded : graded.filter((p) => kindOf(p) === k), s = sum(rs);
+    curvePts = series(rs);
+    $("curvetitle").textContent = k === "ml" ? "Moneylines, our core bet" : KIND[k];
+    $("curvesub").textContent = {
+      ml: "Straight moneylines at sportsbooks and exchanges: most of what Nest Pro bets, and the full-size stakes.",
+      all: "Every counted pick, every bet type, at the stakes we posted.",
+      prop: "Player props. They ran hot in early November and gave it back; they're on the smallest stakes now.",
+      line: "Spreads and totals: a small sample so far."}[k];
+    $("legend").innerHTML = `<span>${KIND[k]}: <b>${s.w}-${s.l}</b></span><span>Units: <b class="${cls(s.u)}">${units(s.u)}</b></span>` +
+      `<span>ROI: <b class="${cls(s.roi)}">${pct(s.roi)}</b></span><span>Won ${s.w} vs. ${Math.round(s.exp)} the odds expected</span>`;
+    drawCurve();
+  }
   function drawCurve() {
     const el = $("curve"), n = curvePts.length;
-    // one point per game day (New York time): the day's closing total, so a busy slate is one step, not a spike
     const byDay = new Map();
     curvePts.forEach((p) => byDay.set(new Date(p.t).toLocaleDateString("en-CA", {timeZone: "America/New_York"}), p));
     const points = n ? [{t: curvePts[0].t, u: 0}, ...byDay.values()] : [];
     if (n < 2) { el.innerHTML = '<p class="sub" style="margin:0">The chart appears after a few graded picks.</p>'; return; }
-    const W = Math.max(300, el.clientWidth - 2), H = 250, L = 50, R = 14, T = 14, B = 28;
+    const W = Math.max(300, el.clientWidth - 2), H = 240, L = 48, R = 12, T = 12, B = 26;
     const ts = points.map((p) => Date.parse(p.t)), t0 = ts[0], tspan = (ts[ts.length - 1] - t0) || 1;
-    const ys = points.map((p) => p.u).concat([0]);
-    const lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
-    const x = (t) => L + (W - L - R) * (t - t0) / tspan;
-    const y = (u) => T + (H - T - B) * (hi - u) / span;
-    const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), nrm = raw / mag;
-    const step = (nrm < 1.5 ? 1 : nrm < 3 ? 2 : nrm < 7 ? 5 : 10) * mag;
+    const ys = points.map((p) => p.u).concat([0]), lo = Math.min(...ys), hi = Math.max(...ys), span = hi - lo || 1;
+    const x = (t) => L + (W - L - R) * (t - t0) / tspan, y = (u) => T + (H - T - B) * (hi - u) / span;
+    const raw = span / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), nrm = raw / mag, step = (nrm < 1.5 ? 1 : nrm < 3 ? 2 : nrm < 7 ? 5 : 10) * mag;
     let grid = "";
     for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) {
-      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? "#2E6B52" : "#17342A"}" stroke-width="1"/>` +
-        `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" fill="#8FA89A" font-size="11">${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(Math.round(v * 100) / 100)}u</text>`;
+      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? "#4A4F58" : "#24272D"}" stroke-width="1"/>` +
+        `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end" fill="#8C9098" font-size="11">${v > 0 ? "+" : v < 0 ? "\u2212" : ""}${Math.abs(Math.round(v * 100) / 100)}u</text>`;
     }
-    const dayFmt = (t) => new Date(t).toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "America/New_York"});
     let ticks = "";
-    for (let i = 0; i <= 4; i++) {
-      const t = t0 + tspan * i / 4;
-      ticks += `<text x="${x(t).toFixed(1)}" y="${H - 8}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}" fill="#8FA89A" font-size="11">${dayFmt(t)}</text>`;
+    const nt = W < 520 ? 2 : 4;
+    for (let i = 0; i <= nt; i++) {
+      const t = t0 + tspan * i / nt;
+      ticks += `<text x="${x(t).toFixed(1)}" y="${H - 7}" text-anchor="${i === 0 ? "start" : i === nt ? "end" : "middle"}" fill="#8C9098" font-size="11">${dayOnly(t)}</text>`;
     }
     const line = points.map((p, i) => `${x(ts[i]).toFixed(1)},${y(p.u).toFixed(1)}`).join(" ");
-    const last = points[points.length - 1].u, col = last >= 0 ? "#39FF88" : "#FF5860";
-    el.innerHTML = `<div style="position:relative"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Units won by game date, now ${units(last)}">
+    const last = points[points.length - 1].u, col = last >= 0 ? "#E7C06A" : "#F87171";
+    el.innerHTML = `<div style="position:relative"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${KIND[curveKind]}: units by game date, now ${units(last)}">
       ${grid}${ticks}
-      <defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${T}" y2="${H - B}"><stop offset="0" stop-color="${col}" stop-opacity=".26"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-      <polygon points="${line} ${x(ts[ts.length - 1]).toFixed(1)},${H - B} ${x(ts[0]).toFixed(1)},${H - B}" fill="url(#cg)"/>
-      <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" style="filter:drop-shadow(0 0 5px ${col}66)"/>
-      <circle cx="${x(ts[ts.length - 1]).toFixed(1)}" cy="${y(last).toFixed(1)}" r="4" fill="${col}"/>
-      <line id="cx" y1="${T}" y2="${H - B}" stroke="#8FA89A" stroke-dasharray="3 3" style="display:none"/>
-    </svg><div id="ct" class="sub" style="position:absolute;top:2px;right:${R}px;display:none;background:#0F1A14;border:1px solid #22332A;border-radius:6px;padding:3px 8px;font-size:12px"></div></div>
-    <p class="sub" style="margin:8px 0 0">${n} graded picks, one point per game day \u00b7 <span class="${cls(last)} mono">${units(last)}</span> at 1% of bankroll per unit</p>`;
+      <defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${T}" y2="${H - B}"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="${line} ${x(ts[ts.length - 1]).toFixed(1)},${y(0).toFixed(1)} ${x(ts[0]).toFixed(1)},${y(0).toFixed(1)}" fill="url(#cg)"/>
+      <polyline points="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="${x(ts[ts.length - 1]).toFixed(1)}" cy="${y(last).toFixed(1)}" r="4" fill="${col}" stroke="#0D0E11" stroke-width="2"/>
+      <line id="cx" y1="${T}" y2="${H - B}" stroke="#8C9098" stroke-dasharray="3 3" style="display:none"/>
+    </svg><div id="ct" style="position:absolute;top:2px;right:${R}px;display:none;background:#16181C;border:1px solid #2A2E35;border-radius:6px;padding:3px 8px;font-size:12px;color:#F3F0E9"></div></div>`;
     const svg = el.querySelector("svg"), cx = el.querySelector("#cx"), ct = el.querySelector("#ct");
-    svg.addEventListener("mousemove", (e) => {
-      const px = e.clientX - svg.getBoundingClientRect().left;
+    const move = (clientX) => {
+      const px = (clientX - svg.getBoundingClientRect().left) * (W / svg.getBoundingClientRect().width);
       let i = ts.findIndex((t) => x(t) >= px); if (i < 0) i = ts.length - 1;
       cx.setAttribute("x1", x(ts[i])); cx.setAttribute("x2", x(ts[i])); cx.style.display = "";
-      ct.textContent = `${dayFmt(ts[i])} \u00b7 ${units(points[i].u)}`; ct.style.display = "";
-    });
+      ct.textContent = `${dayOnly(ts[i])} \u00b7 ${units(points[i].u)}`; ct.style.display = "";
+    };
+    svg.addEventListener("mousemove", (e) => move(e.clientX));
+    svg.addEventListener("touchmove", (e) => move(e.touches[0].clientX), {passive: true});
     svg.addEventListener("mouseleave", () => { cx.style.display = "none"; ct.style.display = "none"; });
   }
 
   function renderTested(t) {
-    const sec = $("tested"), has = t && t.lanes && Object.keys(t.lanes).length;
-    sec.hidden = !has;
+    const has = t && t.lanes && Object.keys(t.lanes).length;
+    $("testedfold").hidden = !has;
     if (!has) return;
     const rows = Object.keys(t.lanes).map((k) => `<tr class="tgroup"><td colspan="6">${esc((t.titles || {})[k] || k)}</td></tr>` +
       t.lanes[k].map((l) => `<tr${l.total ? ' class="ttotal"' : ""}><td>${esc(l.name)}</td><td class="wide tstatus">${esc(l.status)}</td><td class="mono">${l.graded}</td>` +
         `<td class="mono">${l.wins}</td><td class="mono">${l.expected_wins.toFixed(1)}</td><td class="mono ${cls(l.units)}">${units(l.units)}</td></tr>`).join("")).join("");
     $("testedtbl").innerHTML = `<thead><tr><th>Test</th><th class="wide">Status</th><th>Graded</th><th>Won</th><th>Odds expected</th><th>Units at 1u</th></tr></thead><tbody>${rows}</tbody>`;
-    $("testedsince").textContent = day(t.since).replace(/,.*$/, "");
+    $("testedsince").textContent = dayOnly(t.since);
+    const n = Object.values(t.lanes).flat().filter((l) => !l.total).reduce((a, l) => a + l.graded, 0);
+    $("foldtested").textContent = `${n} graded, never posted`;
   }
 
   function pickRow(p) {
     if (p.sealed) {
-      return `<details class="pick sealed" data-k="sealed"><summary><span class="num">#${p.id}</span><span>Sealed until kickoff <span class="chip">${esc(p.hash.slice(0, 10))}</span><br><span class="game">Logged ${esc(day(p.created_at))}</span></span><span class="c-venue"></span><span class="c-price"></span><span class="c-ev"></span><span class="c-res"></span><span class="c-clv"></span></summary>
+      return `<details class="pick sealed"><summary><span class="num">#${p.id}</span><span>Sealed until kickoff <span class="chip">${esc(p.hash.slice(0, 10))}</span><br><span class="game">Logged ${esc(day(p.created_at))}</span></span><span class="c-venue"></span><span class="c-price"></span><span class="c-ev"></span><span class="c-res"></span><span class="c-clv"></span></summary>
         <div class="body">Fingerprint<code>${esc(p.hash)}</code>Linked to the pick before it<code>${esc(p.prev)}</code></div></details>`;
     }
     const res = p.result ? `<span class="${p.result}">${p.result.toUpperCase()} ${p.result === "void" ? "" : units(p.pnl)}</span>` : `<span class="chip">in play</span>`;
     const why = {"duplicate": "Later pick on a game already picked (Oct 27 duplicate bug)", "not posted": "Logged but never reached members (Oct 27 bet-link bug)"};
     const dup = p.excluded ? ` <span class="chip" title="${esc(why[p.excluded] || "")}. Not counted in the record; still in the chain.">not counted: ${esc(p.excluded)}</span>`
       : p.unposted ? ` <span class="chip" title="${esc(why["not posted"])}. Counted in the record, and marked so you can see it.">counted: never posted</span>` : "";
-    return `<details class="pick" data-k="${p.result ? "graded" : "open"}"><summary>
+    return `<details class="pick"><summary>
       <span class="num">#${p.id}</span>
-      <span><span class="bet">${esc(p.bet)}</span>${dup}<br><span class="game">${esc(p.game)} · ${esc(p.sport)}</span></span>
+      <span><span class="bet">${esc(p.bet)}</span>${dup}<br><span class="game">${esc(p.game)} · ${esc(p.sport)} · ${p.stake}u</span></span>
       <span class="c-venue">${esc(p.venue)}</span>
       <span class="c-price mono">${esc(p.price)}</span>
-      <span class="c-ev mono pos">${pct(p.ev)}</span>
+      <span class="c-ev mono">${pct(p.ev)}</span>
       <span class="c-res mono">${res}</span>
       <span class="c-clv mono ${p.clv_measured ? cls(p.clv) : ""}" ${p.clv != null && !p.clv_measured ? 'title="Closing price not re-checked before the game, so not counted"' : ""}>${p.clv == null ? "" : p.clv_measured ? pct(p.clv) : "–"}</span>
     </summary><div class="body">
@@ -271,60 +365,86 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
       <br>Fingerprinted text<code>${esc(p.payload)}</code>Fingerprint (SHA-256 of the text above)<code>${esc(p.hash)}</code>
     </div></details>`;
   }
-
-  let data, filter = "all", shown = 40;
+  let data, filter = "all", shown = 30;
   function renderPicks() {
     const list = data.picks.slice().reverse().filter((p) => filter === "all" || (filter === "sealed" ? p.sealed : !p.sealed && p.result));
     $("picks").innerHTML = list.slice(0, shown).map(pickRow).join("") || '<p class="sub">Nothing here yet.</p>';
     $("more").hidden = list.length <= shown;
   }
 
+  const tile = (k, v, c, n, hero) => `<div class="tile${hero ? " hero" : ""}"><div class="k">${k}</div><div class="v ${c || ""}">${v}</div>${n ? `<div class="n">${n}</div>` : ""}</div>`;
+
   fetch("record.json", {cache: "no-store"}).then((r) => r.json()).then(async (d) => {
     data = d;
-    if (d.join_url) { $("join").href = d.join_url; $("join").hidden = false; }
-    const o = d.record, x = d.excluded || {n: 0}, up = (d.excluded && d.excluded.unposted_counted) || {n: 0};
-    $("stats").innerHTML = [
-      ["Record", `${o.wins}-${o.losses}`, ""], ["Units", units(o.units), cls(o.units)], ["ROI", pct(o.roi), cls(o.roi)],
-      ...(() => {
-        const hs = (d.honest && d.honest.groups) || [], all = hs.find((h) => h.name === "All picks"), ml = hs.find((h) => h.name === "Moneylines");
-        return [
-          ["Won vs. fair odds", all ? String(all.wins) : "–", "", all ? `odds expected ${Math.round(all.expected_wins)}` : ""],
-          ["Moneylines beat the close", ml && ml.beat_close_checked != null ? Math.round(ml.beat_close_checked * 100) + "%" : "–", "", ml ? `${ml.closes_checked} closes re-checked` : ""],
-        ];
-      })(),
-    ].map(([k, v, c, n]) => `<div class="stat"><div class="k">${k}</div><div class="v ${c}">${v}</div>${n ? `<div class="n">${n}</div>` : ""}</div>`).join("");
-    const sports = (d.by_sport || []).filter((s) => s.settled || s.open).map((s) =>
-      `${esc(s.sport)} ${s.wins}-${s.losses} <span class="mono ${cls(s.units)}">${units(s.units)}</span>`).join(" · ");
-    const y = d.yesterday;
-    $("substats").innerHTML = (y && y.settled ? `<b>Yesterday: ${y.wins}-${y.losses}, <span class="mono ${cls(y.units)}">${units(y.units)}</span>.</b> ` : "") +
-      `${o.logged} picks counted, ${o.open} still open.` + (sports ? ` By sport: ${sports}.` : "") +
-      (x.n ? ` Not counted, by rule: ${x.duplicate ? x.duplicate + " duplicate picks from the Oct 27 bug" : ""}${x.duplicate && x.not_posted ? " and " : ""}${x.not_posted ? x.not_posted + " picks that never reached members (bet-link bug)" : ""} (${x.wins}-${x.losses}, <span class="mono ${cls(x.units)}">${units(x.units)}</span>). They're still in the chain below, marked.` : "") +
-      (up.n ? ` <b>Counted, but never posted:</b> ${up.n} picks the bot logged but never posted to Discord (mostly the Oct 27 bet-link bug, Oct 23\u2013Nov 18) are counted here: ${up.wins}-${up.losses}, <span class="mono ${cls(up.units)}">${units(up.units)}</span>. Without them the record is ${o.wins - up.wins}-${o.losses - up.losses}, <span class="mono ${cls(o.units - up.units)}">${units(Math.round((o.units - up.units) * 100) / 100)}</span>. They're marked in the chain below.` : "");
-    curve(d.curve);
+    const link = (id, url) => { if (url) { $(id).href = url; $(id).hidden = false; } };
+    link("join", d.discord_url || d.join_url); link("join2", d.discord_url || d.join_url); link("pro", d.pro_url); link("pro2", d.pro_url);
+    graded = d.picks.filter((p) => !p.sealed && (p.result === "win" || p.result === "loss") && !p.excluded);
+    const o = d.record, ml = sum(graded.filter((p) => kindOf(p) === "ml"));
+    const now = Date.parse(d.generated_at), wk = sum(graded.filter((p) => Date.parse(p.starts) > now - 7 * 864e5));
+    const hs = (d.honest && d.honest.groups) || [], hml = hs.find((h) => h.name === "Moneylines");
+    $("tiles").innerHTML =
+      tile("Moneylines, all-time", units(ml.u, 1), cls(ml.u), `${ml.w}-${ml.l} · our core bet`, true) +
+      tile("Last 7 days", units(wk.u), cls(wk.u), `${wk.w}-${wk.l} · ROI ${pct(wk.roi)}`) +
+      tile("Beat the closing line", hml && hml.beat_close_checked != null ? Math.round(hml.beat_close_checked * 100) + "%" : "–", "",
+           hml ? `of ${hml.closes_checked} moneyline closes we re-checked` : "") +
+      tile("Every pick, all-time", `${o.wins}-${o.losses}`, "", `<span class="${cls(o.units)}">${units(o.units)}</span> at the stakes we posted · ROI ${pct(o.roi)}`);
+    $("fine").innerHTML = `Beating the closing line means the price moved our way after we posted: the market agreed with us. It's the best single sign of a real edge, ahead of a hot or cold week. ` +
+      `${o.logged} picks logged since Oct 21, ${o.open} still open.`;
+
+    // tiers
+    const since = d.tiers_since, after = since ? graded.filter((p) => p.created_at >= since) : [];
+    const tierRec = (size) => { const s = sum(after.filter((p) => Math.abs(p.stake - size) < 1e-6)); return s.n ? `${s.w}-${s.l} · ${units(s.u)} so far` : "results show here as they're graded"; };
+    $("tiers").innerHTML = [
+      ["1u", "Full", "Sportsbook sides (moneylines, spreads, totals) at a 3-8% edge, posted 2+ hours before the start. Our best-performing lane.", 1],
+      ["0.5u", "Half", "Most other picks: exchange sides, sportsbook props, sides closer to the start.", 0.5],
+      ["0.25u", "Quarter", "Props at exchanges, anything inside the last hour, and edges of 10%+ (usually a stale line, not a gift).", 0.25],
+    ].map(([u, n, w, size]) => `<div class="panel tier"><div class="size">${u} <span style="font-size:15px;color:var(--muted);font-family:var(--sans);font-weight:500">${n}</span></div><div class="what">${w}</div><div class="rec">${tierRec(size)}</div></div>`).join("");
+    const sa = sum(after);
+    $("tiersince").innerHTML = since ? `Live since ${esc(day(since))}: ${sa.n ? `<b style="color:var(--ink)">${sa.w}-${sa.l}, <span class="${cls(sa.u)}">${units(sa.u)}</span></b>` : "first results land tonight"}. Picks before then keep the stakes they were posted at.` : "";
+
+    // before you tail
+    const all = series(graded), dd = worst(all), wins = Math.round(100 * o.wins / Math.max(1, o.wins + o.losses));
+    $("rules").innerHTML = [
+      [`You'll lose about half your bets`, `We've won ${wins}% of picks. The edge is in the prices, not the hit rate: a +150 that wins 42% of the time makes money.`],
+      [`Judge us on hundreds of picks, not a weekend`, `A cold week happens to every real edge. Our deepest drop so far was ${units(-dd.d, 0)} (${dd.from ? dayOnly(dd.from) : ""} to ${dd.to ? dayOnly(dd.to) : ""}), mostly props, which is why props are on the smallest stakes now.`],
+      [`1 unit = 1% of your bankroll. Never more.`, `Use money you've set aside for betting. Run /stake in Discord and every pick shows its stake in dollars.`],
+      [`Get the price, or skip it`, `Every pick says how far the line can move and still be a bet. Past that, pass. Chasing a worse number turns +EV into -EV.`],
+      [`Bet every pick, not the ones you like`, `Cherry-picking turns a tested edge into a guess. If a pick's too much for your bankroll, bet it smaller.`],
+      [`Never chase a loss`, `Same unit size the day after a bad night. If it stops being fun, step away. 1-800-GAMBLER is there 24/7.`],
+    ].map(([h, t]) => `<li><b>${esc(h)}</b>${esc(t)}</li>`).join("");
+
+    setCurve("ml");
     renderTested(d.tested);
-    const hs = (d.honest && d.honest.groups) || [];
     $("tests").innerHTML = `<thead><tr><th>Bet type</th><th class="wide">Graded</th><th>Won</th><th>Odds expected</th><th class="wide">Units</th><th>Closes re-checked</th><th>Beat the close</th></tr></thead><tbody>` +
       hs.map((h) => `<tr><td>${esc(h.name)}</td><td class="mono wide">${h.graded}</td><td class="mono">${h.wins}</td><td class="mono">${h.expected_wins.toFixed(1)}</td>
         <td class="mono wide ${cls(h.units)}">${units(h.units)}</td><td class="mono">${h.close_valid === false ? "n/a" : `${h.closes_checked} <span class="wide">of ${h.closes}</span>`}</td>
         <td class="mono">${h.close_valid === false ? "n/a" : h.beat_close_checked == null ? "–" : Math.round(h.beat_close_checked * 100) + "%"}</td></tr>`).join("") + `</tbody>`;
-    $("accts").innerHTML = d.challenges.map((a) => `<div class="panel acct"><div class="name">${esc(a.name)}</div>
+    $("foldtests").textContent = hml ? `moneylines won ${hml.wins} vs. ${Math.round(hml.expected_wins)} expected` : "";
+    const x = d.excluded || {n: 0}, up = x.unposted_counted || {n: 0}, y = d.yesterday;
+    const sports = (d.by_sport || []).filter((s) => s.settled || s.open).map((s) => `${esc(s.sport)} ${s.wins}-${s.losses} <span class="mono ${cls(s.units)}">${units(s.units)}</span>`).join(" · ");
+    $("bysport").innerHTML = (y && y.settled ? `<b style="color:var(--ink)">Yesterday: ${y.wins}-${y.losses}, <span class="${cls(y.units)}">${units(y.units)}</span>.</b> ` : "") +
+      (sports ? `By sport: ${sports}.` : "") +
+      (x.n ? ` <b style="color:var(--ink)">Not counted, by rule:</b> ${x.duplicate || 0} duplicate picks from the Oct 27 bug (${x.wins}-${x.losses}, <span class="mono ${cls(x.units)}">${units(x.units)}</span>). They're still in the chain, marked.` : "") +
+      (up.n ? ` <b style="color:var(--ink)">Counted, but never posted:</b> ${up.n} picks the bot logged but never posted to Discord (the Oct 27 bet-link bug, Oct 23\u2013Nov 18) are counted: ${up.wins}-${up.losses}, <span class="mono ${cls(up.units)}">${units(up.units)}</span>. Without them the record is ${o.wins - up.wins}-${o.losses - up.losses}, <span class="mono ${cls(o.units - up.units)}">${units(Math.round((o.units - up.units) * 100) / 100)}</span>.` : "");
+    $("foldsport").textContent = y && y.settled ? `yesterday ${y.wins}-${y.losses}, ${units(y.units)}` : "";
+    $("accts").innerHTML = (d.challenges || []).map((a) => `<div class="panel acct"><div class="name">${esc(a.name)}</div>
       <div class="bal ${cls(a.growth)}">${money(a.final)}</div>
-      <div class="meta">${esc(a.strategy_name)} · started ${money(a.start)} on ${esc(day(a.since))} · ${pct(a.growth)} · ${a.wins}-${a.losses}</div></div>`).join("");
+      <div class="meta">${esc(a.strategy_name)} · started ${money(a.start)} on ${esc(dayOnly(a.since))} · ${pct(a.growth)} · ${a.wins}-${a.losses}</div></div>`).join("");
     renderPicks();
     $("updated").textContent = `Updated ${day(d.generated_at)}. Refreshes about every hour.`;
-    const v = await verify(d.picks);
-    const box = $("verify");
-    if (v.ok === true) box.innerHTML = `<b>✓ Chain verified in your browser</b><span>${d.picks.length} picks linked, ${v.checked} fingerprints re-computed.</span><code>head ${esc(v.head.slice(0, 16))}…</code>`;
+    const v = await verify(d.picks), box = $("verify");
+    if (v.ok === true) box.innerHTML = `<b>✓ Verified in your browser</b><span>${d.picks.length} picks, none edited or deleted</span><code>${esc(v.head.slice(0, 10))}</code>`;
     else if (v.ok === false) { box.classList.add("bad"); box.innerHTML = `<b>⚠ Chain broken at pick #${v.at}</b><span>It ${esc(v.why)}.</span>`; }
     else box.innerHTML = `<b>Your browser can't run the check here.</b><span>Download record.json to verify it yourself.</span>`;
   }).catch(() => { $("verify").innerHTML = "<b>Couldn't load the record.</b><span>Try again in a minute.</span>"; });
 
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setCurve(b.dataset.k)));
   document.querySelectorAll(".filters button").forEach((b) => b.addEventListener("click", () => {
-    filter = b.dataset.f; shown = 40;
+    filter = b.dataset.f; shown = 30;
     document.querySelectorAll(".filters button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     renderPicks();
   }));
-  $("more").addEventListener("click", () => { shown += 40; renderPicks(); });
+  $("more").addEventListener("click", () => { shown += 30; renderPicks(); });
 })();
 </script>
 </body>
