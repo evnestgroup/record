@@ -395,7 +395,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 48px;font-size:13px;color
     const since = d.tiers_since, after = since ? graded.filter((p) => p.created_at >= since) : [];
     const tierRec = (size) => { const s = sum(after.filter((p) => Math.abs(p.stake - size) < 1e-6)); return s.n ? `${s.w}-${s.l} · ${units(s.u)} so far` : "results show here as they're graded"; };
     $("tiers").innerHTML = [
-      ["1u", "Full", "Sportsbook sides (moneylines, spreads, totals) at a 3-8% edge, posted 2+ hours before the start. Our best-performing lane.", 1],
+      ["1u", "Full", "Sportsbook sides (moneylines, spreads, totals) at a 3-8% edge, posted 2+ hours before the start, priced +200 or shorter (longer prices get half). Our best-performing lane.", 1],
       ["0.5u", "Half", "Most other picks: exchange sides, sportsbook props, sides closer to the start.", 0.5],
       ["0.25u", "Quarter", "Props at exchanges, anything inside the last hour, and edges of 10%+ (usually a stale line, not a gift).", 0.25],
     ].map(([u, n, w, size]) => `<div class="panel tier"><div class="size">${u} <span style="font-size:15px;color:var(--muted);font-family:var(--sans);font-weight:500">${n}</span></div><div class="what">${w}</div><div class="rec">${tierRec(size)}</div></div>`).join("");
